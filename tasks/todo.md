@@ -8,7 +8,7 @@
 - [x] Write failing artifact/verifier/CLI tests, then implement them.
 - [x] Add demo inputs and generated demo outputs.
 - [x] Add package, user, contributor, security, and failure-repair documentation.
-- [ ] Add CI and release workflows.
+- [x] Add CI and release workflows.
 - [ ] Pass local release check and five-axis review.
 - [ ] Merge the development branch into `main`.
 - [ ] Publish the public repository and v0.1.0 release; verify online CI.
