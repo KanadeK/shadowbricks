@@ -3,7 +3,7 @@
 - [x] Inventory local and prior projects.
 - [x] Search adjacent GitHub projects and record differentiation limits.
 - [x] Freeze the v0.1 success definition and architecture.
-- [ ] Write failing projection/input tests, then implement them.
+- [x] Write failing projection/input tests, then implement them.
 - [ ] Write failing planner tests, then implement them.
 - [ ] Write failing artifact/verifier/CLI tests, then implement them.
 - [ ] Add demo inputs and generated demo outputs.
