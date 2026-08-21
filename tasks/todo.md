@@ -11,5 +11,5 @@
 - [x] Add CI and release workflows.
 - [x] Pass local release check and five-axis review.
 - [x] Merge the development branch into `main`.
-- [ ] Publish the public repository and v0.1.0 release; verify online CI.
-- [ ] Send the final Gmail notice.
+- [x] Publish the public repository and v0.1.0 release; verify online CI.
+- [x] Send the final Gmail notice.
