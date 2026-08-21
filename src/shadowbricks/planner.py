@@ -4,8 +4,8 @@ from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from shadowbricks.catalog import CATALOG, CATALOG_BY_PART
-from shadowbricks.errors import InventoryError, NoBuildPlanError, SearchLimitError
+from shadowbricks.catalog import CATALOG, CATALOG_BY_PART, validate_inventory
+from shadowbricks.errors import NoBuildPlanError, SearchLimitError
 from shadowbricks.model import Cell, VisualHull
 
 LayerCell = tuple[int, int]
@@ -42,7 +42,7 @@ def plan_bricks(
     inventory: Mapping[str, int] | None = None,
     max_search_nodes: int = 250_000,
 ) -> BrickPlan:
-    finite_inventory = _validate_inventory(inventory)
+    finite_inventory = validate_inventory(inventory)
     if finite_inventory is not None:
         capacity = sum(
             count * CATALOG_BY_PART[part].area for part, count in finite_inventory.items()
@@ -137,17 +137,3 @@ def plan_bricks(
 
     used_inventory = {part: count for part, count in sorted(used.items()) if count}
     return BrickPlan(tuple(placements), used_inventory, explored_nodes)
-
-
-def _validate_inventory(inventory: Mapping[str, int] | None) -> dict[str, int] | None:
-    if inventory is None:
-        return None
-    unknown = sorted(set(inventory) - set(CATALOG_BY_PART))
-    if unknown:
-        raise InventoryError(f"Unknown inventory part: {', '.join(unknown)}.")
-    for part, count in inventory.items():
-        if type(count) is not int or count < 0:
-            raise InventoryError(
-                f"Inventory count for '{part}' must be a non-negative integer; got {count!r}."
-            )
-    return dict(inventory)

@@ -20,3 +20,7 @@ class NoBuildPlanError(ShadowbricksError):
 
 class SearchLimitError(ShadowbricksError):
     """The planner stopped before proving success or infeasibility."""
+
+
+class VerificationError(ShadowbricksError):
+    """A generated manifest does not satisfy the acceptance contract."""
