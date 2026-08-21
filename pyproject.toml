@@ -28,6 +28,9 @@ dependencies = ["Pillow>=11,<13"]
 Homepage = "https://github.com/KanadeK/shadowbricks"
 Issues = "https://github.com/KanadeK/shadowbricks/issues"
 
+[project.scripts]
+shadowbricks = "shadowbricks.cli:main"
+
 [dependency-groups]
 dev = [
   "build>=1.2,<2",
