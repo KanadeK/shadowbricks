@@ -8,3 +8,15 @@ class InputError(ShadowbricksError):
 
 class IncompatibleSilhouettesError(ShadowbricksError):
     """Two valid silhouettes cannot form the requested exact visual hull."""
+
+
+class InventoryError(ShadowbricksError):
+    """A finite brick inventory is malformed."""
+
+
+class NoBuildPlanError(ShadowbricksError):
+    """The planner proved that no exact cover satisfies the selected constraints."""
+
+
+class SearchLimitError(ShadowbricksError):
+    """The planner stopped before proving success or infeasibility."""
