@@ -59,6 +59,14 @@ def test_visual_hull_cell_limit_is_enforced() -> None:
         build_visual_hull(front, side, max_cells=15)
 
 
+def test_blank_silhouettes_are_rejected() -> None:
+    front = Silhouette.from_strings(("000",))
+    side = Silhouette.from_strings(("00",))
+
+    with pytest.raises(InputError, match="no foreground cells"):
+        build_visual_hull(front, side)
+
+
 @pytest.mark.parametrize("rows", [(), ("",), ("1", "11"), ("10x",)])
 def test_malformed_silhouette_rows_are_rejected(rows: tuple[str, ...]) -> None:
     with pytest.raises(InputError):

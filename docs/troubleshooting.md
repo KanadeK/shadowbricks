@@ -40,6 +40,7 @@ make the release green.
 | --- | --- | --- |
 | `same height` | Front and side image heights differ. | Crop or pad one image so both heights match. |
 | `foreground occupancy differs on rows` | One image row has foreground while the other is empty. | Add at least one foreground pixel to the empty row or clear both rows. |
+| `no foreground cells` | Both silhouettes are blank. | Add a dark shape to both images. |
 | `1..64 pixels` | An image axis is outside the v0.1 limit. | Crop or downsample before building. |
 | `visual hull contains ... cells` | The Cartesian hull exceeds 50,000 cells. | Reduce foreground width/depth or image height. |
 | `Could not read image` | File is missing or Pillow cannot decode it. | Confirm the path and convert the source to PNG or PBM. |

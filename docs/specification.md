@@ -20,6 +20,7 @@ Given two valid silhouettes, `shadowbricks build` must either:
 - Front width is the model X axis. Side width is the model Y axis. Both image heights are Z.
 - A pixel is foreground when it has non-zero alpha and grayscale value below `--threshold`
   (default `128`). Transparent pixels are background.
+- The two images must contain at least one foreground cell in their exact visual hull.
 - Heights must be equal. Width, depth, and height must each be 1–64 studs; the visual hull must
   contain at most 50,000 cells.
 - On each image row, both silhouettes must either contain foreground or both be empty. Otherwise

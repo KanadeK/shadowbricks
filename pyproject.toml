@@ -45,7 +45,7 @@ dev = [
 where = ["src"]
 
 [tool.pytest.ini_options]
-addopts = "--strict-config --strict-markers -p no:cacheprovider --basetemp=build/pytest-temp"
+addopts = "--strict-config --strict-markers -p no:cacheprovider"
 testpaths = ["tests"]
 pythonpath = ["src"]
 

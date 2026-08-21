@@ -25,22 +25,23 @@ def run(command: list[str]) -> None:
 def main() -> int:
     build_directory = ROOT / "build"
     build_directory.mkdir(exist_ok=True)
-    run([sys.executable, "-m", "ruff", "check", "."])
-    run([sys.executable, "-m", "mypy", "src", "tests", "scripts"])
-    run(
-        [
-            sys.executable,
-            "-m",
-            "pytest",
-            "--cov=shadowbricks",
-            "--cov-report=term-missing",
-            "--cov-fail-under=90",
-        ]
-    )
     with TemporaryDirectory(
         prefix="shadowbricks-release-", dir=build_directory
     ) as temporary_name:
         temporary = Path(temporary_name)
+        run([sys.executable, "-m", "ruff", "check", "."])
+        run([sys.executable, "-m", "mypy", "src", "tests", "scripts"])
+        run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "--cov=shadowbricks",
+                "--cov-report=term-missing",
+                "--cov-fail-under=90",
+                f"--basetemp={temporary / 'pytest'}",
+            ]
+        )
         audit_requirements = temporary / "runtime-requirements.txt"
         run(
             [

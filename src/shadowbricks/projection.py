@@ -31,6 +31,8 @@ def build_visual_hull(
         for row_index in range(front.height)
     ]
     cell_count = sum(len(front_x) * len(side_y) for front_x, side_y in layer_axes)
+    if cell_count == 0:
+        raise InputError("The silhouettes contain no foreground cells. Add a visible shape.")
     if cell_count > max_cells:
         raise InputError(
             f"The visual hull contains {cell_count} cells, but the limit is {max_cells}. "

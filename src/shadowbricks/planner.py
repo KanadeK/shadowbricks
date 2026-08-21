@@ -36,6 +36,14 @@ class BrickPlan:
     explored_nodes: int
 
 
+@dataclass(slots=True)
+class _SearchFrame:
+    z: int
+    options: list[BrickPlacement]
+    next_index: int = 0
+    placed: BrickPlacement | None = None
+
+
 def plan_bricks(
     hull: VisualHull,
     *,
@@ -102,34 +110,57 @@ def plan_bricks(
         )
         return [placement for placement, _ in options]
 
-    def search(z: int) -> bool:
-        nonlocal explored_nodes
+    def next_layer(z: int) -> int:
         while z < hull.height and not uncovered[z]:
             z += 1
-        if z == hull.height:
-            return True
+        return z
 
-        anchor = min(uncovered[z], key=lambda cell: (cell[1], cell[0]))
-        for placement in candidates(anchor, z):
-            if explored_nodes >= max_search_nodes:
-                raise SearchLimitError(
-                    f"Brick planning reached the search limit of {max_search_nodes} placements "
-                    "before finding or disproving a cover. Increase --max-search-nodes, add "
-                    "larger parts, or reduce the silhouettes."
-                )
-            explored_nodes += 1
-            footprint = {(x, y) for x, y, _ in placement.cells}
-            uncovered[z].difference_update(footprint)
-            placements.append(placement)
-            used[placement.part] += 1
-            if search(z):
-                return True
-            used[placement.part] -= 1
-            placements.pop()
-            uncovered[z].update(footprint)
-        return False
+    first_layer = next_layer(0)
+    solved = first_layer == hull.height
+    stack: list[_SearchFrame] = []
+    if not solved:
+        anchor = min(uncovered[first_layer], key=lambda cell: (cell[1], cell[0]))
+        stack.append(_SearchFrame(first_layer, candidates(anchor, first_layer)))
 
-    if not search(0):
+    while stack and not solved:
+        frame = stack[-1]
+        if frame.next_index == len(frame.options):
+            stack.pop()
+            if frame.placed is not None:
+                footprint = {(x, y) for x, y, _ in frame.placed.cells}
+                used[frame.placed.part] -= 1
+                placements.pop()
+                uncovered[frame.placed.z].update(footprint)
+            continue
+
+        if explored_nodes >= max_search_nodes:
+            raise SearchLimitError(
+                f"Brick planning reached the search limit of {max_search_nodes} placements "
+                "before finding or disproving a cover. Increase --max-search-nodes, add "
+                "larger parts, or reduce the silhouettes."
+            )
+        placement = frame.options[frame.next_index]
+        frame.next_index += 1
+        explored_nodes += 1
+        footprint = {(x, y) for x, y, _ in placement.cells}
+        uncovered[placement.z].difference_update(footprint)
+        placements.append(placement)
+        used[placement.part] += 1
+
+        following_layer = next_layer(placement.z)
+        if following_layer == hull.height:
+            solved = True
+            break
+        anchor = min(uncovered[following_layer], key=lambda cell: (cell[1], cell[0]))
+        stack.append(
+            _SearchFrame(
+                following_layer,
+                candidates(anchor, following_layer),
+                placed=placement,
+            )
+        )
+
+    if not solved:
         raise NoBuildPlanError(
             "No exact brick cover satisfies the selected catalog, inventory, and layer-support "
             "rules. Add parts, simplify overhangs, or edit the silhouettes."

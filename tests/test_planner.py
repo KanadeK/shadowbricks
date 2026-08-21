@@ -108,3 +108,13 @@ def test_planner_is_deterministic() -> None:
     second = plan_bricks(visual_hull)
 
     assert first == second
+
+
+def test_sparse_plan_is_not_limited_by_python_recursion_depth() -> None:
+    alternating_studs = "10" * 32
+    visual_hull = hull((alternating_studs,), (alternating_studs,))
+
+    plan = plan_bricks(visual_hull)
+
+    assert len(plan.placements) == 1_024
+    assert plan.explored_nodes == 1_024

@@ -96,6 +96,7 @@ background. The front image defines X/Z and the side image defines Y/Z.
 
 - Both images must have the same height.
 - On each row, both images must be non-empty or both empty.
+- The resulting exact visual hull must contain at least one foreground cell.
 - Every axis is limited to 64 pixels and the visual hull to 50,000 cells.
 - Use `--threshold 0..255` to change the dark-pixel cutoff.
 

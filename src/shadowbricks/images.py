@@ -17,15 +17,15 @@ def load_silhouette(path: Path, *, threshold: int = 128) -> Silhouette:
 
     try:
         with Image.open(path) as source:
+            width, height = source.size
+            if not 1 <= width <= MAX_AXIS or not 1 <= height <= MAX_AXIS:
+                raise InputError(
+                    f"Image '{path}' must be 1..{MAX_AXIS} pixels on each axis; "
+                    f"got {width}x{height}."
+                )
             image = source.convert("RGBA")
-    except OSError as error:
+    except (OSError, Image.DecompressionBombError) as error:
         raise InputError(f"Could not read image '{path}': {error}") from error
-
-    width, height = image.size
-    if not 1 <= width <= MAX_AXIS or not 1 <= height <= MAX_AXIS:
-        raise InputError(
-            f"Image '{path}' must be 1..{MAX_AXIS} pixels on each axis; got {width}x{height}."
-        )
 
     rows: list[str] = []
     for y in range(height):

@@ -22,9 +22,16 @@ def test_raster_threshold_and_transparency_define_foreground(tmp_path: Path) -> 
     assert silhouette == Silhouette.from_strings(("100", "010"))
 
 
-def test_raster_axis_limit_is_enforced(tmp_path: Path) -> None:
+def test_raster_axis_limit_is_enforced_before_decode(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     image_path = tmp_path / "too-wide.png"
     Image.new("1", (65, 1), 1).save(image_path)
+
+    def fail_convert(*args: object, **kwargs: object) -> Image.Image:
+        raise AssertionError("oversized image was decoded")
+
+    monkeypatch.setattr(Image.Image, "convert", fail_convert)
 
     with pytest.raises(InputError, match=r"1\.\.64 pixels"):
         load_silhouette(image_path)
