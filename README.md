@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/shadowbricks/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/shadowbricks/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/shadowbricks)](https://github.com/KanadeK/shadowbricks/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab.svg)](https://www.python.org/)
 
 **Two silhouettes in. One verified brick shadow sculpture out.**
@@ -172,7 +172,7 @@ private GitHub security advisory as described in [SECURITY.md](SECURITY.md).
 
 ## License and trademarks
 
-Code and original documentation are licensed under the [MIT License](LICENSE).
+Code and original documentation are licensed under the [MITNC-1.0](LICENSE).
 
 LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this
 project. LDraw™ is a community CAD format. Shadowbricks is an unofficial compatibility tool.
